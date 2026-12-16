@@ -2,7 +2,7 @@
 
 ## 📚 Table of Contents
 
-### [📘 Day 1 — Introduction to RISC-V ISA and GNU Compiler Toolchain](./RV_Day1.md)
+### [📘 Day 1 — Introduction to RISC-V ISA and GNU Compiler Toolchain](./RV_Day1/README.md)
 
 - Introduction to RISC-V Architecture
 - Software-to-Hardware Flow
@@ -12,7 +12,7 @@
 - Assembly Code Analysis
 - Spike Simulation and Register-Level Debugging
 
-### [📗 Day 2 — Introduction to ABI and Basic Verification Flow](./RV_Day2.md)
+### [📗 Day 2 — Introduction to ABI and Basic Verification Flow](./RV_Day2/README.md)
 
 - Application Binary Interface (ABI)
 - Memory Allocation and Register Mapping
