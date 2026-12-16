@@ -1,6 +1,6 @@
-<h1 align="center">RISC-V Workshop</h1>
+<h1 align="center">⚡ RISC-V Workshop</h1>
 
-<h3 align="center">Day 1 · Introduction to RISC-V ISA and GNU Compiler Toolchain</h3>
+<h3 align="center">Day 1 — Introduction to RISC-V ISA and GNU Compiler Toolchain</h3>
 
 <p align="center">
   <kbd>RV64I</kbd>
@@ -12,18 +12,20 @@
 
 ---
 
-| Lab Environment | Target ISA | Native GCC Result | Spike Register Result |
-|:---|:---|:---|:---|
-| Ubuntu · VirtualBox | RV64I / LP64 | Sum 1–100 = 5050 | Stack pointer −32 bytes |
+| Environment | Architecture | GCC Result | Stack Allocation |
+|:---:|:---:|:---:|:---:|
+| Ubuntu VirtualBox | RV64I | 5050 | 32 Bytes |
 
-## Overview
+## 📌 Overview
 
-This repository documents my RISC-V workshop learning, including the software-to-hardware flow, instruction set architecture, compilation, assembly-level analysis, Spike simulation and integer representation.
+This repository documents my learning and practical implementation during the RISC-V Workshop.
+
+The objective is to understand how high-level programming languages are translated into machine instructions, how RISC-V processors execute these instructions and how simulation tools are used to analyze processor-level operations.
 
 > [!NOTE]
 > The practical sessions were performed using Ubuntu Linux in Oracle VirtualBox.
 
-## Tools Used
+## 🛠️ Tools Used
 
 - Ubuntu Linux
 - Oracle VM VirtualBox
@@ -36,24 +38,25 @@ This repository documents my RISC-V workshop learning, including the software-to
 
 ---
 
-## Table of Contents
+## 📑 Table of Contents
 
-- [RV-D1SK1 — Introduction to RISC-V Basic Keywords](#rv-d1sk1--introduction-to-risc-v-basic-keywords)
-- [RV-D1SK2 — Labwork for RISC-V Software Toolchain](#rv-d1sk2--labwork-for-risc-v-software-toolchain)
-- [RV-D1SK3 — Integer Number Representation](#rv-d1sk3--integer-number-representation)
-- [Learning Outcomes](#learning-outcomes)
-- [Results](#results)
-- [Author](#author)
+- RV-D1SK1 — Introduction to RISC-V Basic Keywords
+- RV-D1SK2 — Labwork for RISC-V Software Toolchain
+- RV-D1SK3 — Integer Number Representation
+- Learning Outcomes
+- Results
+- Conclusion
+- Author
 
 ---
 
-# RV-D1SK1 — Introduction to RISC-V Basic Keywords
+# 🔷 RV-D1SK1 — Introduction to RISC-V Basic Keywords
 
 ## RV-D1SK1-L1 — Introduction to RISC-V
 
-RISC-V is an open-standard Instruction Set Architecture (ISA) based on Reduced Instruction Set Computer (RISC) principles.
+RISC-V is an open-standard Instruction Set Architecture (ISA) based on Reduced Instruction Set Computer (RISC) design principles.
 
-An ISA acts as an interface between software and hardware. It defines the instructions, registers and operations that a processor supports.
+An ISA acts as an interface between software and hardware. It defines the instructions, registers and operations supported by a processor.
 
 ### Key Features
 
@@ -96,7 +99,7 @@ flowchart TD
 
         OS["Operating System<br/>Windows · Linux · macOS"]
 
-        LANG["High-level Languages<br/>C · C++ · VB · Java"]
+        LANG["High-Level Languages<br/>C · C++ · VB · Java"]
 
         COMP["Compiler"]
 
@@ -104,7 +107,7 @@ flowchart TD
 
         ASSEMBLER["Assembler"]
 
-        BIN["Binary Machine Code<br/>Object File"]
+        BIN["Binary Machine Code<br/>101000110101"]
 
         LINK["Linker"]
 
@@ -134,8 +137,8 @@ flowchart TD
     style SYS fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#0f172a
     style HW fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#134e4a
 
-    classDef software fill:#172554,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff
-    classDef machine fill:#134e4a,stroke:#2dd4bf,stroke-width:2px,color:#f0fdfa
+    classDef software fill:#172554,stroke:#38bdf8,stroke-width:2px,color:#ffffff
+    classDef machine fill:#134e4a,stroke:#2dd4bf,stroke-width:2px,color:#ffffff
 
     class A,OS,LANG,COMP,ASM,ASSEMBLER,LINK,EXE,SERVICES software
     class BIN,CPU machine
@@ -143,37 +146,67 @@ flowchart TD
 
 ### Application Software, System Software and Hardware
 
-![Application Software and Hardware](images/theory/01-software-hardware.webp)
+<img width="1917" height="1055" alt="Screenshot 2026-12-16 170646" src="https://github.com/user-attachments/assets/08570bf7-5aae-4be2-9354-febfa612b532" />
+
 
 ### Components of the Flow
 
-- **Application Software:** Programs that perform user-specific tasks.
-- **System Software:** Provides services required by applications.
-- **Compiler:** Converts high-level source code into assembly instructions.
-- **Assembler:** Converts assembly instructions into machine code.
-- **Linker:** Combines object files and required libraries into an executable.
-- **Operating System:** Manages memory, I/O operations and system resources.
-- **Hardware:** Executes machine instructions.
+| Component | Function |
+|---|---|
+| Application Software | Performs user-specific tasks |
+| System Software | Provides services required by applications |
+| Compiler | Converts high-level source code into assembly |
+| Assembler | Converts assembly into machine code |
+| Linker | Combines object files and libraries |
+| Operating System | Manages memory, I/O and system resources |
+| Hardware | Executes machine instructions |
 
 ### Example — Stopwatch Application
 
 A stopwatch application written in C can be compiled into RISC-V assembly instructions.
 
-![Stopwatch Application](images/theory/02-stopwatch-example.webp)
+The compiler translates the source program into assembly instructions, which are subsequently converted into machine code.
+
+<img width="1917" height="1078" alt="Screenshot 2026-12-16 170748" src="https://github.com/user-attachments/assets/0dbd3e1a-278f-498f-8695-bf560977afc6" />
+
+
 
 ### Instruction Set Architecture as an Abstract Interface
 
 The ISA provides a standard interface between software and processor hardware.
 
-![ISA Interface](images/theory/03-isa-interface.webp)
+It allows software developers to write programs without requiring knowledge of the internal hardware implementation.
+
+<img width="1613" height="902" alt="Screenshot 2026-12-16 170853" src="https://github.com/user-attachments/assets/7086d5e9-612d-4e50-b63b-33a939fbdb8f" />
+
+
 
 ### RTL and Hardware Implementation
 
 RISC-V processors can be implemented using hardware description languages such as Verilog.
 
-The RTL design describes how instructions are decoded and executed. RTL synthesis converts this description into a gate-level netlist, which can subsequently be physically implemented.
+The RTL design describes how instructions are decoded and executed.
 
-![RTL and Synthesized Netlist](images/theory/04-isa-to-rtl.webp)
+RTL synthesis converts this description into a gate-level netlist, which can subsequently be physically implemented.
+
+```mermaid
+flowchart LR
+    A["RISC-V ISA"] --> B["Verilog RTL"]
+    B --> C["Synthesis"]
+    C --> D["Gate-Level Netlist"]
+    D --> E["Physical Design"]
+    E --> F["Chip Layout"]
+
+    style A fill:#172554,color:#ffffff
+    style B fill:#1e3a8a,color:#ffffff
+    style C fill:#0369a1,color:#ffffff
+    style D fill:#0e7490,color:#ffffff
+    style E fill:#0f766e,color:#ffffff
+    style F fill:#065f46,color:#ffffff
+```
+
+<img width="1916" height="1078" alt="Screenshot 2026-12-16 170951" src="https://github.com/user-attachments/assets/34b81bef-207d-48dc-b570-2fd95331f978" />
+
 
 ---
 
@@ -181,7 +214,9 @@ The RTL design describes how instructions are decoded and executed. RTL synthesi
 
 ### 1. Pseudo Instructions
 
-Pseudo instructions are simplified assembly mnemonics that are translated into actual RISC-V instructions by the assembler.
+Pseudo instructions are simplified assembly mnemonics translated into actual RISC-V instructions by the assembler.
+
+They improve code readability and simplify assembly programming.
 
 | Pseudo Instruction | Actual Instruction |
 |---|---|
@@ -190,7 +225,7 @@ Pseudo instructions are simplified assembly mnemonics that are translated into a
 | `ret` | `jalr x0, 0(ra)` |
 | `nop` | `addi x0, x0, 0` |
 
-![Pseudo Instructions](images/theory/05-pseudo-instructions.webp)
+<img width="1691" height="1070" alt="Screenshot 2026-12-16 171116" src="https://github.com/user-attachments/assets/bb2c3078-0712-43b9-9586-de03b519a6d5" />
 
 ### 2. RV64I — Base Integer Instructions
 
@@ -198,7 +233,8 @@ RV64I is the 64-bit base integer instruction set architecture.
 
 It contains 32 general-purpose registers, each having a width of 64 bits.
 
-Register `x0` is permanently hardwired to zero.
+> [!IMPORTANT]
+> Register x0 is permanently hardwired to zero.
 
 | Category | Instructions | Purpose |
 |---|---|---|
@@ -211,7 +247,9 @@ Register `x0` is permanently hardwired to zero.
 | Jump | JAL, JALR | Control transfer |
 | Immediate | LUI, AUIPC | Constant and address calculation |
 
-![RV64I Base Integer Instructions](images/theory/06-rv64i.webp)
+<img width="1316" height="922" alt="Screenshot 2026-12-16 171138" src="https://github.com/user-attachments/assets/1c64867e-3431-4aef-a9b4-3585f62e0240" />
+
+
 
 ### 3. RV64M — Multiplication and Division Extension
 
@@ -229,7 +267,9 @@ The M extension provides additional instructions for integer multiplication, div
 | MULW | 32-bit word multiplication |
 | DIVW | 32-bit signed word division |
 
-![RV64M Extension](images/theory/07-m-extension.webp)
+<img width="1090" height="325" alt="Screenshot 2026-12-16 171234" src="https://github.com/user-attachments/assets/8bf7f19f-d8bc-4c43-8a12-e4beb9dfa6b7" />
+
+
 
 ### 4. RV64F and RV64D — Floating-Point Extensions
 
@@ -245,11 +285,12 @@ Examples:
 
 - `flw` — Floating-point word load.
 - `fld` — Floating-point doubleword load.
-- `fadd.s` — Single-precision floating-point addition.
-- `fmul.s` — Single-precision floating-point multiplication.
-- `fadd.d` — Double-precision floating-point addition.
+- `fadd.s` — Single-precision addition.
+- `fmul.s` — Single-precision multiplication.
+- `fadd.d` — Double-precision addition.
 
-![Floating Point Extensions](images/theory/08-floating-point.webp)
+<img width="1830" height="1078" alt="Screenshot 2026-12-16 171953" src="https://github.com/user-attachments/assets/85d95dc3-7d37-4368-9354-71aac78e6026" />
+
 
 ### 5. Application Binary Interface (ABI)
 
@@ -278,8 +319,9 @@ It specifies:
 | x10–x17 | a0–a7 | Argument registers |
 | x18–x27 | s2–s11 | Saved registers |
 | x28–x31 | t3–t6 | Temporary registers |
+<img width="1032" height="523" alt="Screenshot 2026-12-16 172301" src="https://github.com/user-attachments/assets/3d1dbbe8-a47f-4886-86a4-75a49be11e87" />
 
-![Application Binary Interface](images/theory/09-abi.webp)
+
 
 ### 6. Memory Allocation and Stack Pointer
 
@@ -307,11 +349,13 @@ addi sp, sp, 32
 ret
 ```
 
-![Memory Allocation and Stack Pointer](images/theory/10-stack-pointer.webp)
+<img width="872" height="436" alt="Screenshot 2026-12-16 173438" src="https://github.com/user-attachments/assets/4c002d93-6661-4ef1-9564-a5b6fc9c5098" />
+
+
 
 ---
 
-# RV-D1SK2 — Labwork for RISC-V Software Toolchain
+# 🔷 RV-D1SK2 — Labwork for RISC-V Software Toolchain
 
 ## RV-D1SK2-L1 — C Program to Calculate Sum From 1 to N
 
@@ -323,38 +367,18 @@ To write a C program that calculates the sum of natural numbers from 1 to N and 
 
 Ubuntu Linux was used through Oracle VirtualBox for compilation and simulation.
 
-Initially, I encountered an issue with the Leafpad editor and the Ubuntu repository DNS resolution. After troubleshooting the connectivity issue, I was able to edit and compile the C program.
-
-<details>
-<summary>Environment Setup and Troubleshooting</summary>
-
-### Leafpad Installation Error
-
-![Leafpad Error](images/lab/01-leafpad-error.webp)
-
-### DNS Resolution Error
-
-![Ubuntu DNS Error](images/lab/02-dns-error.webp)
-
-</details>
-
 ### C Program
 
-File name: `sum1ton.c`
+**File name:** `sum1ton.c`
 
 ```c
 #include <stdio.h>
 
-#ifndef N
-#define N 100
-#endif
-
-int main(void)
+int main()
 {
-    int n = N;
-    int sum = 0;
+    int i, sum = 0, n = 100;
 
-    for (int i = 1; i <= n; ++i)
+    for(i = 1; i <= n; ++i)
     {
         sum += i;
     }
@@ -367,41 +391,51 @@ int main(void)
 
 ### Experiment 1 — Sum From 1 to 5
 
-Compile and execute:
+Set the value of n to 5.
+
+#### C Program Screenshot
+
+<img width="640" height="385" alt="Screenshot 2026-12-16 190725" src="https://github.com/user-attachments/assets/9ad7ad2e-5e62-40f4-a0df-2d520460ac50" />
+
+
+
+#### Compilation and Execution
 
 ```bash
-gcc -DN=5 code/sum1ton.c -o sum5.out
-./sum5.out
+gcc sum1ton.c
+./a.out
 ```
 
-### C Program Screenshot
-
-![C Program for N=5](images/lab/04-source-sum-5.webp)
-
-### Output
+#### Output
 
 ```text
 Sum of numbers from 1 to 5 is 15
 ```
 
-![GCC Output for N=5](images/lab/03-native-sum-5.webp)
+<img width="742" height="483" alt="Screenshot 2026-12-16 180422" src="https://github.com/user-attachments/assets/f97781e4-5b50-42bd-b52d-bcc8104dfb8a" />
+
+
 
 ### Experiment 2 — Sum From 1 to 100
 
-Compile and execute:
+Modify the value of n to 100 and recompile the program.
+
+#### Compilation and Execution
 
 ```bash
-gcc code/sum1ton.c -o sum100.out
-./sum100.out
+gcc sum1ton.c
+./a.out
 ```
 
-### Output
+#### Output
 
 ```text
 Sum of numbers from 1 to 100 is 5050
 ```
 
-![GCC Output for N=100](images/lab/05-native-sum-100.webp)
+<img width="770" height="501" alt="Screenshot 2026-12-16 190907" src="https://github.com/user-attachments/assets/bd93e0be-6b3a-4b4d-9d2d-02a1c178bcf1" />
+
+
 
 ### Mathematical Verification
 
@@ -422,9 +456,8 @@ $$
 | 5 | 15 | 15 |
 | 100 | 5050 | 5050 |
 
-### Observation
-
-The program successfully calculates the sum of natural numbers. Both outputs match the theoretical values.
+> [!TIP]
+> Both experimental outputs match the theoretical calculations.
 
 ---
 
@@ -437,13 +470,13 @@ To cross-compile the C program for the RISC-V architecture and analyze the gener
 ### RISC-V Compilation Using -O1
 
 ```bash
-riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o sum1ton.o code/sum1ton.c
+riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o sum1ton.o sum1ton.c
 ```
 
 ### RISC-V Compilation Using -Ofast
 
 ```bash
-riscv64-unknown-elf-gcc -Ofast -mabi=lp64 -march=rv64i -o sum1ton.o code/sum1ton.c
+riscv64-unknown-elf-gcc -Ofast -mabi=lp64 -march=rv64i -o sum1ton.o sum1ton.c
 ```
 
 ### Compiler Options
@@ -465,7 +498,8 @@ ls -ltr sum1ton.o
 
 ### RISC-V Compilation Screenshot
 
-![RISC-V GCC Compilation](images/lab/06-cross-compile.webp)
+<img width="770" height="342" alt="Screenshot 2026-12-16 191346" src="https://github.com/user-attachments/assets/a141bc7f-c702-45bf-b296-106d66ce3c64" />
+
 
 > [!IMPORTANT]
 > Although the output file has an `.o` extension, it is a linked executable because the compilation command does not use the `-c` option.
@@ -486,15 +520,15 @@ riscv64-unknown-elf-objdump -d sum1ton.o | sed -n '/<main>:/,/^$/p'
 
 ### Assembly Output Screenshot
 
-![RISC-V Disassembly](images/lab/07-disassembly.webp)
+<img width="746" height="507" alt="Screenshot 2026-12-16 191654" src="https://github.com/user-attachments/assets/1b351262-0ac6-4ceb-b6b9-232b697ad1e8" />
+
+
 
 ### Observation
 
 The compiler translates C code into RISC-V machine instructions.
 
 The generated assembly may differ depending on the compiler version, source program, instruction set and optimization options.
-
-The disassembly screenshot contains library routines associated with the executable.
 
 ---
 
@@ -530,7 +564,7 @@ spike -d pk sum1ton.o
 
 | Command | Description |
 |---|---|
-| `until pc 0 10184` | Run until the specified program counter address |
+| `until pc 0 10184` | Run until specified PC address |
 | `reg 0 sp` | Display stack pointer |
 | `reg 0 a2` | Display register a2 |
 | `reg 0 a0` | Display register a0 |
@@ -572,7 +606,9 @@ Check the stack pointer again:
 
 ### Spike Debugging Screenshot
 
-![Spike Register Debugging](images/lab/08-spike-debug.webp)
+<img width="765" height="411" alt="Screenshot 2026-12-16 194908" src="https://github.com/user-attachments/assets/a4073c4d-1084-4d60-ae01-e14a9d371ec4" />
+
+
 
 ### Register Analysis
 
@@ -608,7 +644,7 @@ $$
 
 ```text
 0x0000003ffffffb50
--               20
+-             0x20
 ------------------
 0x0000003ffffffb30
 ```
@@ -620,18 +656,18 @@ The instruction `addi sp, sp, -32` successfully allocated 32 bytes of stack spac
 The change in the stack pointer verifies the instruction's operation.
 
 > [!TIP]
-> Program counter addresses and register values may differ between separately compiled executables. Inspect your executable with objdump before selecting a stop address in Spike.
+> Program counter addresses and register values may differ between separately compiled executables. Inspect the executable using objdump before selecting a stop address in Spike.
 
 ---
 
 ### Additional Register-Level Debugging — Usha's Example
 
 > [!NOTE]
-> The following worked example demonstrates additional RISC-V register operations using a separately compiled executable. These addresses and register values are different from my practical debugging output above.
+> The following worked example demonstrates additional RISC-V register operations using a separately compiled executable.
 
 #### 1. Debugging Register a2
 
-Run the simulator until the program counter reaches the address of the instruction to be examined:
+Run the simulator until the specified program counter address:
 
 ```text
 (spike) until pc 0 100b0
@@ -654,9 +690,7 @@ Read the updated register value:
 0x0000000000001000
 ```
 
-The LUI (Load Upper Immediate) instruction forms a value by placing the 20-bit immediate in the upper bits of a 32-bit result and setting the lower 12 bits to zero. In RV64I, the 32-bit result is sign-extended to 64 bits.
-
-In this example:
+The LUI (Load Upper Immediate) instruction places the immediate value into the upper bits of a 32-bit result and sets the lower 12 bits to zero.
 
 ```text
 0x1 << 12 = 0x1000 = 4096
@@ -664,7 +698,7 @@ In this example:
 
 #### 2. Debugging Register a0
 
-Press Enter to execute the following instruction:
+Execute the following instruction:
 
 ```assembly
 lui a0, 0x21
@@ -678,13 +712,11 @@ Check the updated register:
 0x0000000000021000
 ```
 
-Register a0 is an ABI argument register and can also hold a function return value.
+Register a0 is an ABI argument register that can also hold function return values.
 
-The LUI instruction in this example forms the value `0x21000`.
+#### 3. Debugging Stack Pointer
 
-#### 3. Debugging Stack Pointer (sp)
-
-Check the stack pointer before executing the instruction:
+Check the initial stack pointer:
 
 ```text
 (spike) reg 0 sp
@@ -698,7 +730,7 @@ Execute the next instruction:
 addi sp, sp, -16
 ```
 
-Check the stack pointer after execution:
+Check the updated stack pointer:
 
 ```text
 (spike) reg 0 sp
@@ -706,19 +738,19 @@ Check the stack pointer after execution:
 0x0000003ffffffb40
 ```
 
-The instruction subtracts 16 bytes (0x10) from the stack pointer and allocates a 16-byte stack frame.
+The instruction subtracts 16 bytes from the stack pointer and allocates a 16-byte stack frame.
 
 ### Register Comparison
 
-| Register | Before Execution | After Execution | Instruction |
-|---|---|---|---|
-| a2 | 0x0000000000000000 | 0x0000000000001000 | lui a2, 0x1 |
-| a0 | Not recorded | 0x0000000000021000 | lui a0, 0x21 |
-| sp | 0x0000003ffffffb50 | 0x0000003ffffffb40 | addi sp, sp, -16 |
+| Register | Before Execution | After Execution |
+|---|---|---|
+| a2 | 0x0000000000000000 | 0x0000000000001000 |
+| a0 | Not recorded | 0x0000000000021000 |
+| sp | 0x0000003ffffffb50 | 0x0000003ffffffb40 |
 
 #### 4. Understanding Compiler Optimization
 
-The example includes two instructions that construct the value 5050 in register a2:
+The following instructions construct the value 5050 in register a2:
 
 ```assembly
 lui  a2, 0x1
@@ -731,28 +763,24 @@ The first instruction places 4096 in register a2, and the second instruction add
 0x1000 + 954 = 4096 + 954 = 5050
 ```
 
-This illustrates how a compiler can precompute a constant expression and load its result into a register rather than execute the original loop.
+This illustrates how a compiler can precompute a constant expression and load its result into a register instead of executing the original loop.
 
 ### Comparison With My Practical Debugging Result
 
-| Parameter | Usha's Worked Example | My Practical Result |
+| Parameter | Usha's Example | My Practical Result |
 |---|---|---|
 | Starting PC | 0x100b0 | 0x10184 |
 | First Instruction | lui a2, 0x1 | addi sp, sp, -32 |
-| Stack Pointer Instruction | addi sp, sp, -16 | addi sp, sp, -32 |
-| Initial Stack Pointer | 0x0000003ffffffb50 | 0x0000003ffffffb50 |
-| Final Stack Pointer | 0x0000003ffffffb40 | 0x0000003ffffffb30 |
-| Stack Space Allocated | 16 bytes | 32 bytes |
+| Stack Instruction | addi sp, sp, -16 | addi sp, sp, -32 |
+| Initial SP | 0x0000003ffffffb50 | 0x0000003ffffffb50 |
+| Final SP | 0x0000003ffffffb40 | 0x0000003ffffffb30 |
+| Stack Allocation | 16 bytes | 32 bytes |
 
-The register changes are consistent with the respective instructions. Differences in compilation options, source code and toolchain versions may produce different instruction addresses and stack frame sizes.
-
-The screenshots in this repository document my own workshop session.
+Differences in compilation options, source code and toolchain versions may produce different instruction addresses and stack frame sizes.
 
 ---
 
-# RV-D1SK3 — Integer Number Representation
-
-The following supplementary exercises illustrate signed and unsigned integer representation. The C programs were tested using native GCC.
+# 🔷 RV-D1SK3 — Integer Number Representation
 
 ## RV-D1SK3-L1 — 64-bit Unsigned Number System
 
@@ -770,20 +798,14 @@ $$
 
 ### Unsigned Integer Ranges
 
-| Number of Bits | Minimum Value | Maximum Value |
+| Bits | Minimum | Maximum |
 |---:|---:|---:|
 | 8 | 0 | 255 |
 | 16 | 0 | 65535 |
 | 32 | 0 | 4294967295 |
 | 64 | 0 | 18446744073709551615 |
 
-The maximum unsigned 64-bit value is:
-
-```text
-18446744073709551615
-```
-
-Hexadecimal representation:
+Hexadecimal representation of the maximum unsigned 64-bit integer:
 
 ```text
 0xFFFFFFFFFFFFFFFF
@@ -809,7 +831,7 @@ $$
 
 ### Signed Integer Ranges
 
-| Number of Bits | Minimum Value | Maximum Value |
+| Bits | Minimum | Maximum |
 |---:|---:|---:|
 | 8 | -128 | 127 |
 | 16 | -32768 | 32767 |
@@ -836,17 +858,11 @@ $$
 
 ---
 
-## RV-D1SK3-L3 — Supplementary Lab for Signed and Unsigned Numbers
+## RV-D1SK3-L3 — Lab for Signed and Unsigned Numbers
 
 ### Experiment 1 — Unsigned Highest Value
 
-### Aim
-
-To determine the maximum value represented by an unsigned 64-bit integer.
-
-### C Program
-
-File name: `unsignedHighest.c`
+**File name:** `unsignedHighest.c`
 
 ```c
 #include <stdio.h>
@@ -868,7 +884,7 @@ int main(void)
 ### Compilation
 
 ```bash
-riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o unsignedHighest.elf code/unsignedHighest.c
+riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o unsignedHighest.elf unsignedHighest.c
 ```
 
 ### Execution
@@ -888,13 +904,7 @@ Highest unsigned 64-bit integer: 18446744073709551615
 
 ### Experiment 2 — Signed Highest and Lowest Values
 
-### Aim
-
-To determine the maximum and minimum values represented by a signed 64-bit integer.
-
-### C Program
-
-File name: `signedHighest.c`
+**File name:** `signedHighest.c`
 
 ```c
 #include <stdio.h>
@@ -916,7 +926,7 @@ int main(void)
 ### Compilation
 
 ```bash
-riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o signedHighest.elf code/signedHighest.c
+riscv64-unknown-elf-gcc -O1 -mabi=lp64 -march=rv64i -o signedHighest.elf signedHighest.c
 ```
 
 ### Execution
@@ -934,7 +944,7 @@ Lowest signed 64-bit integer: -9223372036854775808
 
 ### Comparison of Signed and Unsigned Integers
 
-| Parameter | Signed 64-bit Integer | Unsigned 64-bit Integer |
+| Parameter | Signed Integer | Unsigned Integer |
 |---|---:|---:|
 | Size | 64 bits | 64 bits |
 | Minimum | -9223372036854775808 | 0 |
@@ -942,18 +952,18 @@ Lowest signed 64-bit integer: -9223372036854775808
 | Negative Numbers | Supported | Not Supported |
 | Maximum Limit Macro | INT64_MAX | UINT64_MAX |
 
-### Error Analysis
+### Integer Precision
 
 The `pow()` function returns a floating-point value, which may not accurately represent every 64-bit integer.
 
 Therefore, standard fixed-width integer limit macros are used to obtain exact integer limits.
 
 > [!NOTE]
-> The supplementary integer programs were tested with native GCC. Spike execution screenshots for these two exercises are not included.
+> The supplementary integer programs were tested using native GCC. The Spike commands are provided for reproducing these exercises.
 
 ---
 
-# Learning Outcomes
+# 🎯 Learning Outcomes
 
 After completing Day 1 of the RISC-V workshop, I gained an understanding of:
 
@@ -975,7 +985,7 @@ After completing Day 1 of the RISC-V workshop, I gained an understanding of:
 
 ---
 
-# Results
+# 📊 Results
 
 | Experiment | Result |
 |---|---|
@@ -1000,14 +1010,14 @@ Theory screenshots are workshop lecture captures credited to their respective in
 
 ---
 
-# Author
+# 👩‍💻 Author
+
+<h3 align="center">Arpitha Garrepalli</h3>
 
 <p align="center">
-  <strong>Arpitha Garrepalli</strong>
-</p>
-
-<p align="center">
-  B.Tech — Electronics and Communication Engineering (ECE)<br/>
+  <strong>B.Tech — Electronics and Communication Engineering</strong><br/>
   Anurag University, Hyderabad<br/>
   <strong>GitHub:</strong> @ArpithaGarrepalli
 </p>
+
+---
