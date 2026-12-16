@@ -899,6 +899,7 @@ spike pk unsignedHighest.elf
 Lowest unsigned 64-bit integer: 0
 Highest unsigned 64-bit integer: 18446744073709551615
 ```
+<img width="768" height="508" alt="Screenshot 2026-12-16 200656" src="https://github.com/user-attachments/assets/3ec68531-aac0-4fa7-9ac5-5b53a12046c6" />
 
 ---
 
@@ -938,17 +939,18 @@ spike pk signedHighest.elf
 ### Expected Output
 
 ```text
-Highest signed 64-bit integer: 9223372036854775807
-Lowest signed 64-bit integer: -9223372036854775808
+Highest signed 64-bit integer: 2147483647
+Lowest signed 64-bit integer: -2147483648
 ```
+<img width="987" height="100" alt="image" src="https://github.com/user-attachments/assets/a488c4df-0018-4c7c-80f0-e7360dbb38b6" />
 
 ### Comparison of Signed and Unsigned Integers
 
 | Parameter | Signed Integer | Unsigned Integer |
 |---|---:|---:|
 | Size | 64 bits | 64 bits |
-| Minimum | -9223372036854775808 | 0 |
-| Maximum | 9223372036854775807 | 18446744073709551615 |
+| Minimum | -2147483648 | 0 |
+| Maximum | 2147483647 | 18446744073709551615 |
 | Negative Numbers | Supported | Not Supported |
 | Maximum Limit Macro | INT64_MAX | UINT64_MAX |
 
